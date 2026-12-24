@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ember.browser"
+    android:versionCode="16"
+    android:versionName="12.01 RTA1Z">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="30" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- v10 (Dec 10, 2026, Douglas's order): package visibility for
+         the Apps page, which lists EVERY installed package with its
+         icon (system apps and apps with no launcher icon included).
+         At targetSdk 30 this permission is what makes
+         getInstalledApplications return the whole phone instead of
+         only the packages a queries block names. The list is built
+         and shown on this phone only; nothing about it is sent
+         anywhere. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- v5 Ember Files: read-only storage access, the modern scoped
+         way. READ_EXTERNAL_STORAGE does the work up to API 32; the
+         READ_MEDIA_* set is its API 33+ successor (inert below 33).
+         Folders scoped storage still refuses are reached through
+         the SAF tree picker, which needs no permission at all. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <!-- v6 (Dec 7, 2026 consults): Android 14's selected-photos grant
+         joins the media set (inert below API 34, where the name is
+         simply unknown to the system), and MANAGE_EXTERNAL_STORAGE
+         is declared so the system settings door for all-files
+         access exists. All-files access is never requested at
+         runtime and never nagged for: it is granted by Douglas, by
+         hand, in Settings, or not at all. Note: uses-permission
+         has no minSdkVersion attribute in Android - the READ_MEDIA_*
+         names are the API 33+ successors and are ignored below 33,
+         which is the mechanism the consults described. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <application android:label="Ember Browser" android:usesCleartextTraffic="true" android:requestLegacyExternalStorage="true">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity>
+        <!-- v5: read-only hand-off of shared-storage files to other
+             apps (viewer intents from Ember Files). -->
+        <provider android:name="com.ember.files.RatFileProvider"
+            android:authorities="com.ember.browser.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

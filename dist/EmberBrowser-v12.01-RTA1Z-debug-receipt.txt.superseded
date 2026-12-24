@@ -1,0 +1,15 @@
+APK build receipt — verified by verify-apk.sh
+file:        EmberBrowser-v12.01-RTA1Z-debug.apk
+path:        /home/hatch/workspace/ember-browser/dist/EmberBrowser-v12.01-RTA1Z-debug.apk
+verified:    Thu Dec 24, 2026, 04:10 AM UTC
+size:        94644 bytes
+sha256:      7f33555279e85848a17736ac0d343a6b23ed79170148379f012a9a8dae62bdc3
+package:     com.ember.browser
+label:       
+version:     versionCode 16 / versionName 12.01 RTA1Z (minSdk 24, targetSdk 30)
+signer cert: SHA-256 6d1ec3688330d7245fc83c8f155ebd7acb4141f38e5691d2c51066018369c515
+signature:   apksigner verify yes
+classes.dex: yes
+permissions: android.permission.INTERNET, android.permission.QUERY_ALL_PACKAGES, android.permission.ACCESS_FINE_LOCATION, android.permission.RECORD_AUDIO, android.permission.MODIFY_AUDIO_SETTINGS, android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='32, android.permission.READ_MEDIA_IMAGES, android.permission.READ_MEDIA_VIDEO, android.permission.READ_MEDIA_AUDIO, android.permission.READ_MEDIA_VISUAL_USER_SELECTED, android.permission.MANAGE_EXTERNAL_STORAGE
+             INTERNET count: 1
+verdict:     PASS
